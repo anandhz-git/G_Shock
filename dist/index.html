@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G-SHOCK // The Unbreakable Watch Experience</title>
+  <meta name="description" content="Experience the pinnacle of toughness. Explore Casio G-Shock watches with interactive 3D views, scroll-driven exploded anatomy, and real-time shock resistance testing." />
+  
+  <!-- CSS Stylesheets -->
+  <script type="module" crossorigin src="/assets/index-Bgfet3DI.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-ClaxvFIY.css">
+</head>
+<body>
+  <!-- Ambient Cyber Overlays -->
+  <div class="cyber-bg-overlay"></div>
+  <div class="scanline-overlay"></div>
+
+  <!-- Tactical Fixed Header -->
+  <header class="tactical-header">
+    <div class="header-container">
+      <!-- Brand Identity -->
+      <a href="#hero" class="brand-logo" id="headerLogo">
+        <div class="brand-badge">
+          G-SHOCK<span>.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-links-wrapper">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Origin</a></li>
+          <li><a href="#heritage" class="nav-link">Heritage</a></li>
+          <li><a href="#exploded" class="nav-link">Anatomy</a></li>
+          <li><a href="#simulator" class="nav-link">Shock Test</a></li>
+          <li><a href="#lineup" class="nav-link">Lineup</a></li>
+          <li><a href="#customizer" class="nav-link">Studio</a></li>
+          <li><a href="#innovation" class="nav-link">Tech</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right HUD Controls -->
+      <div class="header-actions">
+        <div class="hud-clock-chip" title="Atomic Clock Synchronization">
+          <span class="status-dot"></span>
+          <span class="clock-val" id="hudLiveClock">00:00:00 UTC</span>
+        </div>
+        
+        <button class="hud-btn btn-illuminator" id="illuminatorBtn" title="Toggle Backlight Illuminator (Key: L)">
+          <i data-lucide="zap"></i>
+          <span>LIGHT [L]</span>
+        </button>
+
+        <button class="hud-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme (Key: T)">
+          <i data-lucide="sun" id="themeIcon"></i>
+          <span id="themeLabel">THEME [T]</span>
+        </button>
+
+        <button class="hud-btn" id="audioToggleBtn" title="Toggle Tactical Audio (Key: M)">
+          <i data-lucide="volume-2"></i>
+          <span>SOUND [M]</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+          <i data-lucide="menu" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <a href="#hero" class="mobile-nav-link">01 // ORIGIN <i data-lucide="chevron-right"></i></a>
+    <a href="#heritage" class="mobile-nav-link">02 // HERITAGE & RULES <i data-lucide="chevron-right"></i></a>
+    <a href="#exploded" class="mobile-nav-link">03 // CARBON ANATOMY <i data-lucide="chevron-right"></i></a>
+    <a href="#simulator" class="mobile-nav-link">04 // SHOCK DROP TEST <i data-lucide="chevron-right"></i></a>
+    <a href="#lineup" class="mobile-nav-link">05 // ICONIC LINEUP <i data-lucide="chevron-right"></i></a>
+    <a href="#customizer" class="mobile-nav-link">06 // WATCH STUDIO <i data-lucide="chevron-right"></i></a>
+    <a href="#innovation" class="mobile-nav-link">07 // CORE TECH LAB <i data-lucide="chevron-right"></i></a>
+    
+    <div style="padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; gap: 0.75rem;">
+      <button class="hud-btn" id="mobileThemeToggleBtn" style="flex: 1; height: 42px;">
+        <i data-lucide="sun"></i>
+        <span>SWITCH THEME [T]</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Live Telemetry Ticker Strip -->
+  <div class="hud-telemetry-bar">
+    <div class="telemetry-ticker">
+      <div class="telemetry-item"><span class="status-dot"></span> <strong>SYSTEM STATUS:</strong> NOMINAL</div>
+      <div class="telemetry-item"><strong>CORE STRUCTURE:</strong> CARBON CORE GUARD 2.0</div>
+      <div class="telemetry-item"><strong>WATER RESISTANCE:</strong> 20 BAR // 200 METERS</div>
+      <div class="telemetry-item"><strong>POWER SOURCE:</strong> CASIO TOUGH SOLAR PANEL</div>
+      <div class="telemetry-item"><strong>RADIO SYNC:</strong> MULTIBAND 6 ATOMIC CALIBRATION</div>
+      <div class="telemetry-item"><strong>G-FORCE RESISTANCE:</strong> 100G TRIPLE G-RESIST CERTIFIED</div>
+      <div class="telemetry-item"><span class="status-dot"></span> <strong>SYSTEM STATUS:</strong> NOMINAL</div>
+      <div class="telemetry-item"><strong>CORE STRUCTURE:</strong> CARBON CORE GUARD 2.0</div>
+      <div class="telemetry-item"><strong>WATER RESISTANCE:</strong> 20 BAR // 200 METERS</div>
+    </div>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         1. HERO SECTION WITH SCROLL-DRIVEN 3D EXPANDING WATCH
+         ===================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-pinned-viewport">
+        <div class="container hero-container">
+          <div class="hero-grid">
+            
+            <!-- Left Hero Content -->
+            <div class="hero-content" id="heroTextContent">
+              <div class="hero-badge-row">
+                <div class="section-tag font-tech">FLAGSHIP SERIES 2026</div>
+                <div class="status-pill"><span class="status-dot"></span> TRIPLE G RESIST</div>
+              </div>
+
+              <h1 class="hero-main-title font-display" data-scramble="ABSOLUTE TOUGHNESS">
+                ABSOLUTE <span class="text-gradient-gold">TOUGHNESS</span>
+              </h1>
+
+              <p class="hero-lead-text">
+                Born from a revolutionary dream to create a watch that never breaks. Scroll down to witness the Carbon Core Guard architecture rotate, separate, and expand in full 3D space.
+              </p>
+
+              <div class="hero-cta-group">
+                <button class="tactical-btn tactical-btn-primary corner-cut" id="expandHeroBtn">
+                  <i data-lucide="layers"></i>
+                  <span id="expandBtnLabel">EXPAND ANATOMY</span>
+                </button>
+                <a href="#simulator" class="tactical-btn tactical-btn-cyan corner-cut">
+                  <i data-lucide="shield-alert"></i>
+                  <span>SHOCK TEST</span>
+                </a>
+                <a href="#customizer" class="tactical-btn tactical-btn-outline corner-cut">
+                  <i data-lucide="sliders"></i>
+                  <span>STUDIO</span>
+                </a>
+              </div>
+
+              <div class="hero-specs-matrix">
+                <div class="spec-cell">
+                  <span class="spec-cell-label">WATERPROOF</span>
+                  <span class="spec-cell-value counter-val" data-target="200" data-suffix="M">200M</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">G-FORCE RATING</span>
+                  <span class="spec-cell-value counter-val" data-target="100" data-suffix="G">100G</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">SOLAR RESERVE</span>
+                  <span class="spec-cell-value counter-val" data-target="24" data-suffix=" MO">24 MO</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center/Right 3D Expanding Watch Stage -->
+            <div class="hero-viewer-wrapper">
+              <div class="hero-watch-stage" id="hero3DStage">
+                
+                <!-- Glowing Ambient Background Radar -->
+                <div class="hero-watch-glow-backdrop"></div>
+                <div class="hero-radar-ring ring-1"></div>
+                <div class="hero-radar-ring ring-2"></div>
+
+                <!-- 3D Exploding Layers Assembly -->
+                <div class="watch-3d-assembly" id="watch3DAssembly">
+                  
+                  <!-- Layer 1: Sapphire Crystal Armor (Front) -->
+                  <div class="watch-layer layer-sapphire" id="layerSapphire">
+                    <div class="lens-glass-rim"></div>
+                    <div class="lens-glare-reflection"></div>
+                    <div class="layer-callout callout-top-left">
+                      <span class="callout-num">01</span>
+                      <div class="callout-info">
+                        <strong>SAPPHIRE LENS</strong>
+                        <small>9H Mohs Hardness // Dual AR</small>
+                      </div>
+                      <div class="callout-line"></div>
+                    </div>
+                  </div>
+
+                  <!-- Layer 2: Forged Carbon Core Bezel -->
+                  <div class="watch-layer layer-bezel" id="layerBezel">
+                    <div class="carbon-bezel-geometry">
+                      <div class="bezel-screw screw-tl"></div>
+                      <div class="bezel-screw screw-tr"></div>
+                      <div class="bezel-screw screw-bl"></div>
+                      <div class="bezel-screw screw-br"></div>
+                      <span class="bezel-brand-text">PROTECTION // G-SHOCK</span>
+                    </div>
+                    <div class="layer-callout callout-top-right">
+                      <span class="callout-num">02</span>
+                      <div class="callout-info">
+                        <strong>CARBON CORE BEZEL</strong>
+                        <small>780 MPa Tensile Shield</small>
+                      </div>
+                      <div class="callout-line"></div>
+                    </div>
+                  </div>
+
+                  <!-- Layer 3: Alpha-Gel Dampening Buffer Ring -->
+                  <div class="watch-layer layer-alphagel" id="layerAlphaGel">
+                    <div class="gel-cushion-ring">
+                      <span class="gel-pill pill-1"></span>
+                      <span class="gel-pill pill-2"></span>
+                      <span class="gel-pill pill-3"></span>
+                      <span class="gel-pill pill-4"></span>
+                    </div>
+                    <div class="layer-callout callout-mid-left">
+                      <span class="callout-num">03</span>
+                      <div class="callout-info">
+                        <strong>ALPHA-GEL BUFFER</strong>
+                        <small>100G Shock Dispersion</small>
+                      </div>
+                      <div class="callout-line"></div>
+                    </div>
+                  </div>
+
+                  <!-- Layer 4: Calibre 5691 Solar/Radio Engine & Dial (Core) -->
+                  <div class="watch-layer layer-engine" id="layerEngine">
+                    <img src="/images/hero_gshock.jpg" alt="Casio G-Shock Calibre Dial Engine" class="hero-base-watch-img" id="heroBaseImg" />
+                    <div class="dial-illumination-overlay"></div>
+                    <div class="layer-callout callout-mid-right">
+                      <span class="callout-num">04</span>
+                      <div class="callout-info">
+                        <strong>SOLAR CALIBRE 5691</strong>
+                        <small>Atomic MultiBand 6 + BLE</small>
+                      </div>
+                      <div class="callout-line"></div>
+                    </div>
+                  </div>
+
+                  <!-- Layer 5: Hermetic Titanium Caseback & Screws (Rear) -->
+                  <div class="watch-layer layer-caseback" id="layerCaseback">
+                    <div class="titanium-plate-geometry">
+                      <div class="caseback-seal-engraving">
+                        <span>CARBON CORE GUARD</span>
+                        <small>WATER RESIST 20BAR</small>
+                      </div>
+                    </div>
+                    <div class="layer-callout callout-bottom-left">
+                      <span class="callout-num">05</span>
+                      <div class="callout-info">
+                        <strong>TITANIUM CASEBACK</strong>
+                        <small>20 BAR / 200M Hermetic Seal</small>
+                      </div>
+                      <div class="callout-line"></div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="rotator-hint">
+                  <i data-lucide="layers"></i>
+                  <span>SCROLL DOWN TO EXPAND 3D ANATOMY</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Scroll Scrubbing Progress HUD -->
+          <div class="hero-scroll-hud">
+            <div class="scrub-status font-tech">
+              <span class="status-dot"></span>
+              <span id="scrubStatusText">SCROLL TO EXPAND 3D ANATOMY</span>
+            </div>
+            <div class="scrub-bar-track">
+              <div class="scrub-bar-fill" id="heroScrubFill"></div>
+            </div>
+            <div class="scrub-percentage font-tech" id="heroScrubPercent">0% EXPLODED</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. HERITAGE & "TRIPLE 10" PHILOSOPHY
+         ===================================================================== -->
+    <section class="heritage-section" id="heritage">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag font-tech">ORIGIN STORY // 1983</div>
+          <h2 class="section-title font-display" data-scramble="THE TRIPLE 10 PHILOSOPHY">THE TRIPLE 10 PHILOSOPHY</h2>
+          <p class="section-desc">
+            In 1981, Casio engineer Kikuo Ibe dropped a mechanical watch given to him by his father, shattering it. He vowed to build an unbreakable watch governed by three non-negotiable rules.
+          </p>
+        </div>
+
+        <div class="heritage-grid">
+          <div class="heritage-card corner-cut">
+            <div class="heritage-big-num">10M</div>
+            <i data-lucide="arrow-down-circle" class="tech-icon"></i>
+            <h3 class="heritage-card-title font-display">10-METER FREEFALL DROP</h3>
+            <p class="heritage-card-desc">
+              Must withstand a 10-meter (33ft) vertical drop directly onto concrete surface with zero operational degradation.
+            </p>
+          </div>
+
+          <div class="heritage-card corner-cut">
+            <div class="heritage-big-num">10B</div>
+            <i data-lucide="droplet" class="tech-icon"></i>
+            <h3 class="heritage-card-title font-display">10-BAR WATER RESISTANCE</h3>
+            <p class="heritage-card-desc">
+              Guaranteed water resistance down to 10 atmospheres (evolved to 20 BAR / 200 meters in modern models).
+            </p>
+          </div>
+
+          <div class="heritage-card corner-cut">
+            <div class="heritage-big-num">10Y</div>
+            <i data-lucide="battery-charging" class="tech-icon"></i>
+            <h3 class="heritage-card-title font-display">10-YEAR BATTERY LIFESPAN</h3>
+            <p class="heritage-card-desc">
+              Continuous battery reserve of 10 years, upgraded today with high-efficiency Tough Solar photo-charging cells.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. EXPLODED ANATOMY (CARBON CORE BREAKDOWN)
+         ===================================================================== -->
+    <section class="exploded-section" id="exploded">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag font-tech">ENGINEERING BLUEPRINT</div>
+          <h2 class="section-title font-display" data-scramble="CARBON CORE ANATOMY">CARBON CORE ANATOMY</h2>
+          <p class="section-desc">
+            Explore the multi-layered defensive matrix. Each layer floats independently to isolate and disperse destructive shockwaves before they reach the electronic quartz engine.
+          </p>
+        </div>
+
+        <div class="exploded-viewer-container">
+          <!-- Main Exploded Diagram with Hotspots -->
+          <div class="exploded-image-stage">
+            <img src="/images/gshock_exploded.jpg" alt="G-Shock Carbon Core Guard Exploded View Blueprint" class="exploded-main-img" />
+
+            <!-- Interactive Hotspot Nodes -->
+            <div class="hotspot-node" style="top: 14%; left: 49%;" data-layer-id="1">1</div>
+            <div class="hotspot-node" style="top: 32%; left: 49%;" data-layer-id="2">2</div>
+            <div class="hotspot-node" style="top: 41%; left: 50%;" data-layer-id="3">3</div>
+            <div class="hotspot-node" style="top: 55%; left: 50%;" data-layer-id="4">4</div>
+            <div class="hotspot-node" style="top: 76%; left: 51%;" data-layer-id="5">5</div>
+          </div>
+
+          <!-- Layer Spec Cards Navigation -->
+          <div class="exploded-layers-nav">
+            <div class="layer-item-card active corner-cut" data-layer-id="1">
+              <div class="layer-card-num">LAYER 01 // OPTICS</div>
+              <h3 class="layer-card-title font-display">Sapphire Crystal Lens</h3>
+              <p class="layer-card-desc">9H Mohs hardness rating with non-reflective internal coating. Immune to rock abrasion and thermal distortion.</p>
+            </div>
+
+            <div class="layer-item-card corner-cut" data-layer-id="2">
+              <div class="layer-card-num">LAYER 02 // ARMOR</div>
+              <h3 class="layer-card-title font-display">Forged Carbon Bezel</h3>
+              <p class="layer-card-desc">High-rigidity forged carbon fiber matrix that deflects external impact forces away from the internal module.</p>
+            </div>
+
+            <div class="layer-item-card corner-cut" data-layer-id="3">
+              <div class="layer-card-num">LAYER 03 // ABSORPTION</div>
+              <h3 class="layer-card-title font-display">Alpha-Gel Dampeners</h3>
+              <p class="layer-card-desc">Advanced silicone cushions placed around the core module to isolate vibrational shockwaves up to 100G.</p>
+            </div>
+
+            <div class="layer-item-card corner-cut" data-layer-id="4">
+              <div class="layer-card-num">LAYER 04 // ENGINE</div>
+              <h3 class="layer-card-title font-display">Solar Quartz Calibre</h3>
+              <p class="layer-card-desc">Shock-isolated high-precision module with Multi-Band 6 atomic radio receiver and Bluetooth Smart link.</p>
+            </div>
+
+            <div class="layer-item-card corner-cut" data-layer-id="5">
+              <div class="layer-card-num">LAYER 05 // SEAL</div>
+              <h3 class="layer-card-title font-display">Titanium Case Back</h3>
+              <p class="layer-card-desc">DLC-hardened Grade 5 titanium rear plate with hermetic fluororubber O-rings for 200M water resistance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE SHOCK-RESISTANCE SIMULATOR
+         ===================================================================== -->
+    <section class="simulator-section" id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag font-tech">VIRTUAL STRESS TEST LAB</div>
+          <h2 class="section-title font-display" data-scramble="SHOCK RESISTANCE SIMULATOR">SHOCK RESISTANCE SIMULATOR</h2>
+          <p class="section-desc">
+            Test the watch under extreme simulated conditions. Watch real-time particle shockwaves, kinetic stress dissipation, and telemetry readings.
+          </p>
+        </div>
+
+        <div class="simulator-dashboard">
+          <!-- Canvas Physics Simulation Box -->
+          <div class="canvas-simulator-box tactical-frame">
+            <div class="sim-hud-overlay">
+              <span id="simCurrentModeLabel">DROP TEST ACTIVE</span>
+              <span>SIMULATION ENGINE v2.4</span>
+            </div>
+            <canvas id="shockCanvas"></canvas>
+          </div>
+
+          <!-- Controls & Telemetry Data -->
+          <div class="sim-controls-panel">
+            <div class="test-mode-selector">
+              <button class="test-mode-btn active corner-cut" data-mode="drop">
+                <i data-lucide="hammer"></i>
+                10M FREEFALL DROP
+                <span>Impact velocity: 14 m/s</span>
+              </button>
+
+              <button class="test-mode-btn corner-cut" data-mode="hydraulic">
+                <i data-lucide="activity"></i>
+                20-TON HYDRAULIC
+                <span>Pressure load: 200 kN</span>
+              </button>
+
+              <button class="test-mode-btn corner-cut" data-mode="pressure">
+                <i data-lucide="waves"></i>
+                20-BAR DEEP OCEAN
+                <span>Hydrostatic: 200M</span>
+              </button>
+
+              <button class="test-mode-btn corner-cut" data-mode="freeze">
+                <i data-lucide="snowflake"></i>
+                -20°C DEEP FREEZE
+                <span>Cryo temperature</span>
+              </button>
+            </div>
+
+            <button class="tactical-btn tactical-btn-primary trigger-test-btn corner-cut" id="triggerTestBtn">
+              <i data-lucide="play"></i>
+              <span>TRIGGER IMPACT TEST</span>
+            </button>
+
+            <div class="live-telemetry-readout">
+              <div>
+                <div class="telemetry-node-title">PEAK FORCE DETECTED</div>
+                <div class="telemetry-node-val" id="simGForceVal">120.4 G</div>
+              </div>
+              <div>
+                <div class="telemetry-node-title">STRUCTURAL INTEGRITY</div>
+                <div class="telemetry-node-val" id="simIntegrityVal">100% NOMINAL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PRODUCT LINEUP SHOWCASE
+         ===================================================================== -->
+    <section class="lineup-section" id="lineup">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag font-tech">ICONIC MASTERPIECES</div>
+          <h2 class="section-title font-display" data-scramble="THE G-SHOCK LINEUP">THE G-SHOCK LINEUP</h2>
+          <p class="section-desc">
+            From the octagonal CasiOak to the heavy-duty Mudmaster and handcrafted Japanese MR-G flagships.
+          </p>
+        </div>
+
+        <div class="lineup-filters">
+          <button class="filter-tab active" data-filter="all">ALL EDITIONS</button>
+          <button class="filter-tab" data-filter="master-of-g">MASTER OF G</button>
+          <button class="filter-tab" data-filter="carbon-core">CARBON CORE</button>
+          <button class="filter-tab" data-filter="full-metal">FULL METAL</button>
+          <button class="filter-tab" data-filter="luxury">MR-G LUXURY</button>
+        </div>
+
+        <div class="product-cards-grid">
+          
+          <!-- Mudmaster -->
+          <div class="product-card corner-cut" data-category="master-of-g">
+            <div class="product-badge-flag">TRIPLE SENSOR</div>
+            <div class="product-img-frame">
+              <img src="/images/hero_gshock.jpg" alt="G-Shock Mudmaster GWG-B1000" class="product-img" />
+            </div>
+            <div class="product-series-code">GWG-B1000 // MASTER OF G</div>
+            <h3 class="product-name font-display">MUDMASTER</h3>
+            <p class="product-desc">Forged carbon bezel with triple sensors (Compass, Altimeter, Barometer) built to survive extreme terrestrial terrain.</p>
+            <div class="product-footer-row">
+              <div class="product-price">$800</div>
+              <button class="tactical-btn tactical-btn-cyan corner-cut" style="padding: 0.5rem 1rem;">ORDER</button>
+            </div>
+          </div>
+
+          <!-- CasiOak -->
+          <div class="product-card corner-cut" data-category="carbon-core">
+            <div class="product-badge-flag">ULTRA SLIM 11.8MM</div>
+            <div class="product-img-frame">
+              <img src="/images/casioak_stealth.jpg" alt="G-Shock GA-2100 CasiOak Stealth" class="product-img" />
+            </div>
+            <div class="product-series-code">GA-2100-1A1 // CARBON CORE</div>
+            <h3 class="product-name font-display">CASIOAK STEALTH</h3>
+            <p class="product-desc">Iconic octagonal bezel in matte blackout resin. Ultra-slim lightweight profile with Carbon Core Guard rigidity.</p>
+            <div class="product-footer-row">
+              <div class="product-price">$120</div>
+              <button class="tactical-btn tactical-btn-cyan corner-cut" style="padding: 0.5rem 1rem;">ORDER</button>
+            </div>
+          </div>
+
+          <!-- Full Metal Square -->
+          <div class="product-card corner-cut" data-category="full-metal">
+            <div class="product-badge-flag">ALL STEEL ORIGIN</div>
+            <div class="product-img-frame">
+              <img src="/images/metal_square.jpg" alt="G-Shock Full Metal GMW-B5000" class="product-img" />
+            </div>
+            <div class="product-series-code">GMW-B5000D // FULL METAL</div>
+            <h3 class="product-name font-display">FULL METAL SQUARE</h3>
+            <p class="product-desc">Solid stainless steel construction with iconic brick solar dial, Bluetooth synchronization, and fine resin buffer.</p>
+            <div class="product-footer-row">
+              <div class="product-price">$550</div>
+              <button class="tactical-btn tactical-btn-cyan corner-cut" style="padding: 0.5rem 1rem;">ORDER</button>
+            </div>
+          </div>
+
+          <!-- MR-G Luxury Titanium -->
+          <div class="product-card corner-cut" data-category="luxury">
+            <div class="product-badge-flag">SALLAZ POLISHED</div>
+            <div class="product-img-frame">
+              <img src="/images/mrg_titanium.jpg" alt="G-Shock MR-G B2000 Luxury Titanium" class="product-img" />
+            </div>
+            <div class="product-series-code">MRG-B2000 // PEAK LUXURY</div>
+            <h3 class="product-name font-display">MR-G TITANIUM</h3>
+            <p class="product-desc">Hand-finished by master artisans in Yamagata, Japan. Deep-hardened titanium with gold accents and GPS atomic sync.</p>
+            <div class="product-footer-row">
+              <div class="product-price">$3,000</div>
+              <button class="tactical-btn tactical-btn-cyan corner-cut" style="padding: 0.5rem 1rem;">ORDER</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. INTERACTIVE G-SHOCK CUSTOMIZER STUDIO
+         ===================================================================== -->
+    <section class="customizer-section" id="customizer">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag font-tech">TACTICAL CONFIGURATOR</div>
+          <h2 class="section-title font-display" data-scramble="G-SHOCK STUDIO">G-SHOCK STUDIO</h2>
+          <p class="section-desc">
+            Build your personalized tactical configuration. Choose forged carbon, brushed stainless steel, inverted digital LCDs, and custom illuminator backlights.
+          </p>
+        </div>
+
+        <div class="customizer-studio-grid">
+          <!-- Canvas 2D Live Preview -->
+          <div class="customizer-preview-stage tactical-frame">
+            <div class="studio-watch-canvas-wrap">
+              <canvas id="customizerCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Controls & Config Swatches -->
+          <div class="customizer-panel-card corner-cut">
+            
+            <!-- Bezel Swatches -->
+            <div>
+              <div class="option-group-title">
+                <span>BEZEL MATERIAL & FINISH</span>
+              </div>
+              <div class="option-swatches">
+                <button class="swatch-btn active" data-group="bezel" data-val="carbon">
+                  <span class="color-dot" style="background: #252b36;"></span> Forged Carbon (+$60)
+                </button>
+                <button class="swatch-btn" data-group="bezel" data-val="stealth">
+                  <span class="color-dot" style="background: #111;"></span> Matte Stealth
+                </button>
+                <button class="swatch-btn" data-group="bezel" data-val="steel">
+                  <span class="color-dot" style="background: #b0b9c6;"></span> Brushed Steel (+$120)
+                </button>
+                <button class="swatch-btn" data-group="bezel" data-val="gold">
+                  <span class="color-dot" style="background: #e5a93c;"></span> Gold Ingot (+$240)
+                </button>
+              </div>
+            </div>
+
+            <!-- Dial Type -->
+            <div>
+              <div class="option-group-title">
+                <span>DIAL & LCD DISPLAY</span>
+              </div>
+              <div class="option-swatches">
+                <button class="swatch-btn active" data-group="dial" data-val="inverted">
+                  <span class="color-dot" style="background: #000; border: 1px solid #fff;"></span> Negative LCD
+                </button>
+                <button class="swatch-btn" data-group="dial" data-val="positive">
+                  <span class="color-dot" style="background: #9ba69a;"></span> Positive LCD
+                </button>
+                <button class="swatch-btn" data-group="dial" data-val="gold">
+                  <span class="color-dot" style="background: #e5a93c;"></span> Gold Dial Accent (+$50)
+                </button>
+              </div>
+            </div>
+
+            <!-- Strap -->
+            <div>
+              <div class="option-group-title">
+                <span>TACTICAL STRAP</span>
+              </div>
+              <div class="option-swatches">
+                <button class="swatch-btn active" data-group="strap" data-val="resin">
+                  <span class="color-dot" style="background: #1c2028;"></span> Resin Armor
+                </button>
+                <button class="swatch-btn" data-group="strap" data-val="cordura">
+                  <span class="color-dot" style="background: #2d3326;"></span> Cordura Fabric (+$40)
+                </button>
+                <button class="swatch-btn" data-group="strap" data-val="steel">
+                  <span class="color-dot" style="background: #707a8c;"></span> Steel Link (+$90)
+                </button>
+              </div>
+            </div>
+
+            <!-- Backlight Color -->
+            <div>
+              <div class="option-group-title">
+                <span>SUPER ILLUMINATOR LED</span>
+              </div>
+              <div class="option-swatches">
+                <button class="swatch-btn active" data-group="backlight" data-val="cyan">
+                  <span class="color-dot" style="background: #00f0ff;"></span> Super Cyan
+                </button>
+                <button class="swatch-btn" data-group="backlight" data-val="orange">
+                  <span class="color-dot" style="background: #ff5500;"></span> Amber Blaze
+                </button>
+                <button class="swatch-btn" data-group="backlight" data-val="white">
+                  <span class="color-dot" style="background: #ffffff;"></span> Pure White
+                </button>
+              </div>
+            </div>
+
+            <!-- Price & Export Action -->
+            <div class="studio-summary-bar">
+              <div>
+                <div class="font-tech" style="font-size: 0.8rem; color: var(--text-muted);">ESTIMATED BUILD PRICE</div>
+                <div class="font-display" id="customizerPrice" style="font-size: 1.8rem; color: var(--accent-orange);">$340</div>
+              </div>
+              <button class="tactical-btn tactical-btn-primary corner-cut" id="exportConfigBtn">
+                <i data-lucide="check-circle-2"></i>
+                <span>EXPORT BUILD</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. INNOVATION & TOUGHNESS LAB
+         ===================================================================== -->
+    <section class="innovation-section" id="innovation">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag font-tech">CORE TECHNOLOGIES</div>
+          <h2 class="section-title font-display" data-scramble="ENGINEERED TO OUTLAST">ENGINEERED TO OUTLAST</h2>
+          <p class="section-desc">
+            Decades of continuous innovation pushing the boundaries of durability, autonomous power, and microsecond precision.
+          </p>
+        </div>
+
+        <div class="tech-grid">
+          <div class="tech-card corner-cut">
+            <i data-lucide="sun" class="tech-icon"></i>
+            <h3 class="tech-title font-display">TOUGH SOLAR</h3>
+            <p class="tech-desc">Casio’s original solar charging system converts even weak fluorescent light into electric power, ensuring continuous operation without battery replacement.</p>
+          </div>
+
+          <div class="tech-card corner-cut">
+            <i data-lucide="radio" class="tech-icon"></i>
+            <h3 class="tech-title font-display">MULTIBAND 6</h3>
+            <p class="tech-desc">Receives high-frequency time calibration signals from 6 atomic transmission towers worldwide (Japan, North America, UK, Germany, China).</p>
+          </div>
+
+          <div class="tech-card corner-cut">
+            <i data-lucide="shield-check" class="tech-icon"></i>
+            <h3 class="tech-title font-display">TRIPLE G RESIST</h3>
+            <p class="tech-desc">Reinforced structure engineered to withstand three types of acceleration forces: gravitational drop impact, centrifugal G-forces, and extreme vibration.</p>
+          </div>
+
+          <div class="tech-card corner-cut">
+            <i data-lucide="smartphone" class="tech-icon"></i>
+            <h3 class="tech-title font-display">SMARTPHONE LINK</h3>
+            <p class="tech-desc">Seamless Bluetooth connectivity to the Casio Watches app for automatic 4x daily time updates, world time for 300+ cities, and phone finder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. TACTICAL FOOTER
+       ===================================================================== -->
+  <footer class="tactical-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-badge" style="margin-bottom: 1rem;">
+            G-SHOCK<span>.</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 320px; line-height: 1.6;">
+            The world's toughest watch, engineered by Casio Computer Co., Ltd. Tokyo, Japan. Setting the standard in unbreakable durability since 1983.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">COLLECTIONS</h4>
+          <ul class="footer-links font-tech">
+            <li><a href="#lineup">Master of G</a></li>
+            <li><a href="#lineup">MR-G Flagship</a></li>
+            <li><a href="#lineup">MT-G Metal Twisted</a></li>
+            <li><a href="#lineup">Full Metal 5000</a></li>
+            <li><a href="#lineup">CasiOak Carbon</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">LAB & TECH</h4>
+          <ul class="footer-links font-tech">
+            <li><a href="#heritage">The Triple 10 Rule</a></li>
+            <li><a href="#exploded">Carbon Core Guard</a></li>
+            <li><a href="#simulator">Shock Drop Testing</a></li>
+            <li><a href="#customizer">Customizer Studio</a></li>
+            <li><a href="#innovation">Tough Solar Tech</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">SUPPORT & VERIFY</h4>
+          <ul class="footer-links font-tech">
+            <li><a href="#">Register Warranty</a></li>
+            <li><a href="#">Verify Serial Number</a></li>
+            <li><a href="#">Manuals & Modules</a></li>
+            <li><a href="#">Service Centers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-strip">
+        <div>© 2026 CASIO COMPUTER CO., LTD. / G-SHOCK EXPERIENCE. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <span>PRIVACY POLICY</span>
+          <span>TERMS OF USE</span>
+          <span>SECURITY TELEMETRY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript App Entry -->
+</body>
+</html>
